@@ -29,14 +29,15 @@ footer{padding:35px 0 50px;text-align:center;color:#83aab7;font-size:.8rem}foote
 <body>
 <div class="shell">
 <header>
-<div class="brand"><div class="brandmark"></div><span>AP<span>DIVE</span></span></div>
+<div class="brand"><div class="brandmark">🌊</div><span>AP<span>DIVE</span></span></div>
 <nav aria-label="Main navigation">
 <button class="active" data-view="explore">Explore</button>
 <button data-view="daily">Daily Dive</button>
 <button data-view="progress">My Progress</button>
 </nav>
-<div class="header-stats"><div class="mini-stat"> XP <b id="topXP">0</b></div><div class="mini-stat"> Streak <b id="topStreak">0</b></div></div>
+<div class="header-stats"><div class="mini-stat">⚡ XP <b id="topXP">0</b></div><div class="mini-stat">🔥 Streak <b id="topStreak">0</b></div></div>
 </header>
+
 <main>
 <section id="explore" class="view active">
 <div class="hero">
@@ -44,24 +45,25 @@ footer{padding:35px 0 50px;text-align:center;color:#83aab7;font-size:.8rem}foote
 <div class="eyebrow">Your AP adventure starts here</div>
 <h1>Go deeper.<br><em>Know more.</em></h1>
 <p>Explore AP subjects, sharpen what you know, and make a little progress every day. Your next great score is somewhere below the surface.</p>
-<div class="hero-actions"><button class="btn primary" onclick="startDaily()"> Start today's dive</button><button class="btn secondary" onclick="document.getElementById('courseSearch').focus()">Explore all courses ↓</button></div>
+<div class="hero-actions"><button class="btn primary" onclick="startDaily()">🌊 Start today's dive</button><button class="btn secondary" onclick="document.getElementById('courseSearch').focus()">Explore all courses ↓</button></div>
 </div>
-<div class="hero-orb"><div class="orb"></div><div class="orb-label">43 courses to explore</div></div>
+<div class="hero-orb"><div class="orb">🐠</div><div class="orb-label">43 courses to explore</div></div>
 </div>
 <div class="stats">
 <div class="stat"><small>Courses in directory</small><strong id="statCourses">43</strong><span>Across AP subjects</span></div>
 <div class="stat"><small>Questions answered</small><strong id="statAnswered">0</strong><span>Every answer counts</span></div>
 <div class="stat"><small>Total XP earned</small><strong id="statXP">0</strong><span>Keep building momentum</span></div>
-<div class="stat"><small>Current streak</small><strong id="statStreak">0 </strong><span>One dive at a time</span></div>
+<div class="stat"><small>Current streak</small><strong id="statStreak">0 🔥</strong><span>One dive at a time</span></div>
 </div>
 <div class="section-head"><div><h2>Choose your next subject</h2><p>Search the course directory or filter by subject area.</p></div></div>
 <div class="course-tools"><input class="search" id="courseSearch" type="search" placeholder="Search all AP courses…" aria-label="Search AP courses"><div class="filters" id="filters"></div></div>
 <div class="course-grid" id="courseGrid"></div>
 <div class="feature-grid">
-<article class="feature"><div class="feature-icon"></div><div class="eyebrow">A new challenge every day</div><h3>The Daily Dive</h3><p>A fresh mixed-subject challenge each day, with a replayable archive of past Daily Dives.</p><button class="btn primary" onclick="startDaily()">Take the Daily Dive →</button></article>
-<article class="feature"><div class="feature-icon"></div><div class="eyebrow">Your learning journey</div><h3>Track your depth</h3><p>Build XP, keep your streak alive, revisit missed questions, and see how your practice is adding up.</p><button class="btn secondary" onclick="showView('progress')">View my progress →</button></article>
+<article class="feature"><div class="feature-icon">🌊</div><div class="eyebrow">A new challenge every day</div><h3>The Daily Dive</h3><p>A fresh mixed-subject challenge each day, with a replayable archive of past Daily Dives.</p><button class="btn primary" onclick="startDaily()">Take the Daily Dive →</button></article>
+<article class="feature"><div class="feature-icon">🧭</div><div class="eyebrow">Your learning journey</div><h3>Track your depth</h3><p>Build XP, keep your streak alive, revisit missed questions, and see how your practice is adding up.</p><button class="btn secondary" onclick="showView('progress')">View my progress →</button></article>
 </div>
 </section>
+
 <section id="daily" class="view">
 <div class="section-head"><div><div class="eyebrow">Mixed-subject challenge</div><h2>Today's Daily Dive</h2><p>Play today’s mixed AP challenge or revisit an earlier day from the archive.</p></div><button class="btn quiet" onclick="showView('explore')">← Back to courses</button></div>
 <div class="panel" id="quizPanel"></div>
@@ -69,21 +71,298 @@ footer{padding:35px 0 50px;text-align:center;color:#83aab7;font-size:.8rem}foote
 <div class="course-grid" id="archiveGrid"></div>
 </section>
 
+<section id="courseDaily" class="view">
+<div class="section-head"><div><div class="eyebrow">One course · one daily set</div><h2 id="courseDailyTitle">Course Daily Challenge</h2><p id="courseDailyDate">Seven new questions for this date.</p></div><button class="btn quiet" onclick="showView('explore')">← All courses</button></div>
+<div class="panel" id="courseQuizPanel"></div>
+<div class="section-head"><div><h2 id="courseArchiveTitle">Course archive</h2><p>Each course keeps its own dated challenge history.</p></div></div>
+<div class="course-grid" id="courseArchiveGrid"></div>
+</section>
+
 <section id="progress" class="view">
 <div class="section-head"><div><div class="eyebrow">Your ocean of progress</div><h2>My Progress</h2><p>Your practice history is saved on this device.</p></div></div>
 <div class="progress-grid">
 <div class="progress-card"><small>Total XP</small><strong id="pXP">0</strong><small>Earned from correct answers</small></div>
 <div class="progress-card"><small>Questions answered</small><strong id="pAnswered">0</strong><small>Across all courses</small></div>
-<div class="progress-card"><small>Best streak</small><strong id="pBest">0 </strong><small>Consecutive active days</small></div>
+<div class="progress-card"><small>Best streak</small><strong id="pBest">0 🔥</strong><small>Consecutive active days</small></div>
 <div class="progress-card"><small>Correct answers</small><strong id="pCorrect">0</strong><small>Keep practicing</small></div>
 <div class="progress-card"><small>Accuracy</small><strong id="pAccuracy">0%</strong><small>Correct / answered</small></div>
 <div class="progress-card"><small>Courses practiced</small><strong id="pCourses">0</strong><small>With at least one answer</small></div>
 </div>
-<div class="section-head"><div><h2>Your reward collection</h2><p>Every answered question earns a school-themed reward based on your accuracy.</p></div></div>
-<div class="panel" id="rewardPanel"></div>
-<div class="section-head"><div><h2>Recent activity</h2></div></div>
-<div class="panel" id="historyPanel"></div>
+<div class="section-head"><div><h2>Questions to revisit</h2><p>Missed questions are collected here for another look.</p></div></div>
+<div class="panel" id="reviewList"><p style="color:var(--muted)">No missed questions yet. Keep diving!</p></div>
+<button class="btn quiet" onclick="resetProgress()">Reset saved progress</button>
 </section>
 </main>
-<footer>APDIVE · Keep exploring. Keep learning. </footer>
+<footer>APDive is an independent study project and is not affiliated with or endorsed by the College Board. Course directory reflects the College Board AP Central catalog. <a href="https://apcentral.collegeboard.org/courses" target="_blank" rel="noopener">Official AP course list</a>.</footer>
 </div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="questions.js"></script>
+<script>
+(() => {
+"use strict";
+const $ = id => document.getElementById(id);
+const KEY = "apdive.v2", PER_DIVE = 7, SECONDS = 25;
+const courses = window.COURSES || [];
+const bank = window.SUBJECTS || [];
+const bankMap = new Map(bank.map(s => [s.id,s]));
+let state = loadState(), activeFilter = "All", searchTerm = "", session = null, timer = null;
+
+function loadState(){
+try{
+const old = JSON.parse(localStorage.getItem(KEY) || localStorage.getItem("apdive.v1") || "{}");
+return {xp:old.xp||0, answered:old.answered||old.total||0, correct:old.correct||0,
+streak:old.streak||0,best:old.best||0,last:old.last||"",days:old.days||{},
+missed:old.missed||[], practiced:old.practiced||{}, dailyDone:old.dailyDone||{}, dailyArchive:old.dailyArchive||{}, courseArchive:old.courseArchive||{}};
+}catch(e){return {xp:0,answered:0,correct:0,streak:0,best:0,last:"",days:{},missed:[],practiced:{},dailyDone:{},dailyArchive:{},courseArchive:{}}}
+}
+function save(){localStorage.setItem(KEY,JSON.stringify(state));}
+function dateKey(d=new Date()){return [d.getFullYear(),String(d.getMonth()+1).padStart(2,"0"),String(d.getDate()).padStart(2,"0")].join("-")}
+function dayDiff(a,b){return Math.round((new Date(b+"T12:00:00")-new Date(a+"T12:00:00"))/86400000)}
+function markActive(){
+const today=dateKey();
+if(state.last!==today){state.streak = state.last && dayDiff(state.last,today)===1 ? state.streak+1 : 1;state.last=today;state.best=Math.max(state.best,state.streak)}
+save();
+}
+function notify(msg){const t=$("toast");t.textContent=msg;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2200)}
+function showView(id){document.querySelectorAll(".view").forEach(v=>v.classList.toggle("active",v.id===id));document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active",b.dataset.view===id));if(id==="progress")renderProgress();window.scrollTo({top:0,behavior:"smooth"})}
+window.showView=showView;
+document.querySelectorAll("nav button").forEach(b=>b.addEventListener("click",()=>showView(b.dataset.view)));
+
+function renderStats(){
+$("topXP").textContent=state.xp;$("topStreak").textContent=state.streak;
+$("statCourses").textContent=courses.length;$("statAnswered").textContent=state.answered;
+$("statXP").textContent=state.xp;$("statStreak").textContent=state.streak+" 🔥";
+}
+function renderFilters(){
+const cats=["All",...new Set(courses.map(c=>c.category))];
+$("filters").innerHTML=cats.map(c=>`<button class="chip ${c===activeFilter?"active":""}" data-cat="${escapeHTML(c)}">${escapeHTML(c)}</button>`).join("");
+$("filters").querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{activeFilter=b.dataset.cat;renderFilters();renderCourses()}));
+}
+function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function renderCourses(){
+const list=courses.filter(c=>(activeFilter==="All"||c.category===activeFilter)&&(`${c.name} ${c.category} ${c.short}`.toLowerCase().includes(searchTerm)));
+$("courseGrid").innerHTML=list.length?list.map(c=>{
+const has=!!(bankMap.get(c.id)?.qs?.length), count=bankMap.get(c.id)?.qs?.length||0;
+return `<article class="course"><div class="course-top"><div class="course-icon">${c.icon}</div><span class="status ${has?"":"soon"}">${has?count+" questions":"Bank coming soon"}</span></div><h3>${escapeHTML(c.name)}</h3><div class="course-foot"><span>${escapeHTML(c.category)}</span>${has?`<button class="btn secondary" style="padding:7px 10px;font-size:.76rem" data-start="${c.id}">Today's 7 →</button>`:`<span>Directory listing</span>`}</div></article>`;
+}).join(""):`<div class="empty">No courses match that search. Try another name or category.</div>`;
+$("courseGrid").querySelectorAll("[data-start]").forEach(b=>b.addEventListener("click",()=>startCourseDaily(b.dataset.start)));
+}
+$("courseSearch").addEventListener("input",e=>{searchTerm=e.target.value.toLowerCase().trim();renderCourses()});
+
+function normalizeQuestion(subject, item, idx){
+// Backward compatible with the original [prompt, [correct, wrong, ...], explanation] format.
+if(Array.isArray(item)){
+return {subject,idx,type:"multiple_choice",q:item[0],correct:item[1][0],choices:item[1],explain:item[2]||""};
+}
+const type=item.type||"multiple_choice";
+return {subject,idx,type,q:item.question||item.prompt||"",correct:item.answer??item.correctAnswer??item.correct??"",
+choices:item.options||item.choices||[],accepted:item.acceptedAnswers||[],explain:item.explanation||item.explain||"",hint:item.hint||""};
+}
+function allQuestions(){return bank.flatMap(s=>(s.qs||[]).map((q,i)=>normalizeQuestion(s,q,i)))}
+function seededShuffle(arr,seed){
+let x=seed>>>0;const rand=()=>{x=(x*1664525+1013904223)>>>0;return x/4294967296};
+const a=[...arr];for(let i=a.length-1;i>0;i--){const j=Math.floor(rand()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a;
+}
+function dailySeed(day){return day.split("-").join("")|0}
+function startDaily(){
+const today=dateKey(), archive=state.dailyArchive[today];
+if(archive?.questions?.length){beginSession(archive.questions,"daily","Daily Dive · "+today);showView("daily");return}
+const pool=allQuestions();if(!pool.length){notify("No questions are available yet.");return}
+const chosen=seededShuffle(pool,dailySeed(today)).slice(0,Math.min(PER_DIVE,pool.length));
+state.dailyArchive[today]={questions:chosen,score:null,correct:null,total:chosen.length,completed:false};
+save();renderArchive();beginSession(chosen,"daily","Daily Dive · "+today);showView("daily");
+}
+window.startDaily=startDaily;
+function startArchive(day){
+const archive=state.dailyArchive[day];if(!archive?.questions?.length)return;
+beginSession(archive.questions,"archive","Daily Dive · "+day);showView("daily");
+}
+function startCourse(id){
+const subject=bankMap.get(id);if(!subject?.qs?.length){notify("This course's question bank is being built.");return}
+const q=subject.qs.map((item,i)=>normalizeQuestion(subject,item,i));
+beginSession(seededShuffle(q,Date.now()).slice(0,Math.min(PER_DIVE,q.length)),"course",subject.name);showView("daily");
+}
+
+function hashSeed(value){let h=2166136261;for(let i=0;i<value.length;i++){h^=value.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}
+function getCourseDaySet(id,day){
+const subject=bankMap.get(id);if(!subject?.qs?.length)return [];
+const key=day+"|"+id;
+const saved=state.courseArchive[id]?.[day];
+let indexes=saved?.indexes;
+if(!Array.isArray(indexes)){
+indexes=seededShuffle(subject.qs.map((_,i)=>i),hashSeed(key)).slice(0,Math.min(PER_DIVE,subject.qs.length));
+state.courseArchive[id]=state.courseArchive[id]||{};
+state.courseArchive[id][day]={indexes,completed:false,score:null,correct:null,total:indexes.length};save();
+}
+return indexes.map(i=>normalizeQuestion(subject,subject.qs[i],i));
+}
+function startCourseDaily(id){
+const subject=bankMap.get(id);if(!subject?.qs?.length){notify("This course's question bank is not available yet.");return}
+if(subject.qs.length<PER_DIVE){notify("This course needs at least 7 questions.");return}
+const day=dateKey(),questions=getCourseDaySet(id,day);
+$("courseDailyTitle").textContent=subject.name+" · Daily Challenge";
+$("courseDailyDate").textContent=day+" · 7 questions · This set is shared for the whole day on this device/browser.";
+$("courseArchiveTitle").textContent=subject.short+" archive";
+beginSession(questions,"courseDaily",subject.name+" · "+day,"courseQuizPanel",{courseId:id,day});
+renderCourseArchive(id);showView("courseDaily");
+}
+function startCourseArchive(id,day){
+const subject=bankMap.get(id);if(!subject)return;
+const questions=getCourseDaySet(id,day);
+$("courseDailyTitle").textContent=subject.name+" · Archive";
+$("courseDailyDate").textContent=day+" · Archived 7-question set · Replay does not replace today’s challenge.";
+$("courseArchiveTitle").textContent=subject.short+" archive";
+beginSession(questions,"courseArchive",subject.name+" · "+day,"courseQuizPanel",{courseId:id,day});
+renderCourseArchive(id);showView("courseDaily");
+}
+function renderCourseArchive(id){
+const subject=bankMap.get(id),host=$("courseArchiveGrid");if(!subject||!host)return;
+// Create deterministic, replayable sets for the latest 30 dates, even if the
+// student did not visit on those days. Older saved entries remain available.
+for(let offset=0;offset<30;offset++){
+const d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()-offset);
+getCourseDaySet(id,dateKey(d));
+}
+const records=state.courseArchive[id]||{};
+const days=Object.keys(records).sort().reverse();
+host.innerHTML=days.length?days.map(day=>{const a=records[day],done=!!a.completed;return `<article class="course"><div class="course-top"><div class="course-icon">🗓️</div><span class="status ${done?"":"soon"}">${done?`${a.correct}/${a.total} correct`:"Not completed"}</span></div><h3>${day===dateKey()?"Today's set":day}</h3><div class="course-foot"><span>7 questions${done?` · ${a.score} XP`:""}</span><button class="btn secondary" style="padding:7px 10px;font-size:.76rem" data-course-archive="${day}">Replay →</button></div></article>`}).join(""):`<div class="empty">Your course challenges will appear here.</div>`;
+host.querySelectorAll("[data-course-archive]").forEach(b=>b.addEventListener("click",()=>startCourseArchive(id,b.dataset.courseArchive)));
+}
+function beginSession(questions,mode,title,panelId="quizPanel",meta={}){
+clearInterval(timer);session={questions,index:0,score:0,mode,title,panelId,answered:[],started:Date.now(),...meta};renderQuestion();
+}
+function renderQuestion(){
+clearInterval(timer);
+const panel=$(session.panelId||"quizPanel"),q=session.questions[session.index],num=session.index+1,total=session.questions.length;
+session.timeLeft=SECONDS;session.locked=false;session.currentChoices=null;
+const type=q.type||"multiple_choice";
+let answerUI="";
+if(type==="multiple_choice"){
+const choices=seededShuffle(q.choices,Date.now()+(session.index*29));session.currentChoices=choices;
+answerUI=`<div class="answers">${choices.map((a,i)=>`<button class="answer" data-answer="${i}"><b>${String.fromCharCode(65+i)}.</b> ${escapeHTML(a)}</button>`).join("")}</div>`;
+}else if(type==="true_false"){
+const choices=["True","False"];session.currentChoices=choices;
+answerUI=`<div class="answers">${choices.map((a,i)=>`<button class="answer" data-answer="${i}">${a}</button>`).join("")}</div>`;
+}else{
+answerUI=`<label for="writtenAnswer" style="display:block;color:var(--muted);margin-bottom:8px;font-weight:700">${type==="fill_blank"?"Fill in your answer":"Write your answer"}</label><input class="search" id="writtenAnswer" autocomplete="off" placeholder="Type your answer…" style="width:100%">`;
+if(q.hint)answerUI+=`<p style="color:var(--muted);font-size:.85rem">Hint: ${escapeHTML(q.hint)}</p>`;
+}
+panel.innerHTML=`<div class="quiz-head"><span>${escapeHTML(session.title)}</span><span>Question ${num} / ${total} · <b class="timer" id="timer">${SECONDS}s</b></span></div>
+<div class="progress"><span style="width:${(num-1)/total*100}%"></span></div>
+<div class="question-meta">${escapeHTML(q.subject.name)} · ${escapeHTML(q.subject.short)} · ${escapeHTML(type.replaceAll("_"," "))}</div>
+<h2 class="question">${escapeHTML(q.q)}</h2>${answerUI}
+<div class="explanation" id="explanation"></div>
+<div class="quiz-actions"><button class="btn quiet" onclick="showView('explore')">Exit dive</button><button class="btn primary" id="submitBtn">${type==="multiple_choice"||type==="true_false"?"Check answer":"Reveal answer"}</button><button class="btn primary" id="nextBtn" disabled>${num===total?"See results":"Next question →"}</button></div>`;
+panel.querySelectorAll("[data-answer]").forEach(b=>b.addEventListener("click",()=>chooseAnswer(Number(b.dataset.answer))));
+$("submitBtn").addEventListener("click",()=>{
+if(type==="multiple_choice"||type==="true_false"){
+const selected=panel.querySelector("[data-answer].selected");
+if(selected)chooseAnswer(Number(selected.dataset.answer));
+else notify("Choose an answer first.");
+}else{
+const value=$("writtenAnswer").value.trim();
+if(!value){notify("Write an answer first.");return}
+chooseWritten(value);
+}
+});
+if(type==="multiple_choice"||type==="true_false"){
+panel.querySelectorAll("[data-answer]").forEach(b=>b.addEventListener("click",()=>{
+if(session.locked)return;panel.querySelectorAll("[data-answer]").forEach(x=>x.classList.remove("selected"));
+b.classList.add("selected");
+}));
+}
+$("nextBtn").addEventListener("click",nextQuestion);
+timer=setInterval(()=>{if(!session||session.locked)return;session.timeLeft--;const el=$("timer");if(el)el.textContent=session.timeLeft+"s";if(session.timeLeft<=0){
+if(type==="multiple_choice"||type==="true_false")chooseAnswer(-1);
+else {session.timeLeft=0;const t=$("timer");if(t)t.textContent="Time";clearInterval(timer)}
+}},1000);
+}
+function recordAnswer(q,ok,chosen,shownAnswer,manual=false){
+session.locked=true;clearInterval(timer);
+if(ok){const earned=Math.max(10,Math.round(60+session.timeLeft/SECONDS*40));session.score+=earned;state.xp+=earned;state.correct++}
+state.answered++;state.practiced[q.subject.id]=(state.practiced[q.subject.id]||0)+1;markActive();
+const key=q.subject.id+":"+q.idx;
+if(!ok&&!state.missed.some(m=>m.key===key)){state.missed.unshift({key,course:q.subject.name,question:q.q,answer:shownAnswer,explain:q.explain});state.missed=state.missed.slice(0,50)}
+session.answered.push({ok,question:q.q,course:q.subject.name,chosen,correct:shownAnswer,manual});
+save();renderStats();
+document.querySelectorAll(".answer").forEach(b=>{b.disabled=true;const val=session.currentChoices?.[Number(b.dataset.answer)];if(val===q.correct)b.classList.add("correct")});
+const exp=$("explanation");
+exp.innerHTML=`<b>${manual?"Self-check: mark your response honestly.":ok?"Correct! Nice dive.":"Not quite — keep learning."}</b><br>${escapeHTML(q.explain||"")}<br><br><b>Answer:</b> ${escapeHTML(shownAnswer)}`;
+exp.classList.add("show");$("submitBtn").disabled=true;$("nextBtn").disabled=false;
+}
+function chooseAnswer(index){
+if(!session||session.locked)return;
+const q=session.questions[session.index],type=q.type||"multiple_choice";
+const chosen=index<0?null:session.currentChoices[index];
+const correct=type==="true_false"?(String(q.correct).toLowerCase()==="true"?"True":"False"):q.correct;
+const ok=chosen===correct;
+recordAnswer(q,ok,chosen,correct,false);
+}
+function chooseWritten(value){
+if(!session||session.locked)return;
+const q=session.questions[session.index],accepted=[q.correct,...(q.accepted||[])].filter(Boolean).map(x=>String(x).trim().toLowerCase());
+const exact=accepted.includes(value.toLowerCase());
+recordAnswer(q,false,value,q.correct||"See explanation",true);
+// Written-response questions are self-assessed: learner can change the correctness mark.
+const exp=$("explanation");
+exp.innerHTML=`<b>Compare your response with the sample answer.</b><br>${escapeHTML(q.explain||"")}<br><br><b>Sample answer:</b> ${escapeHTML(q.correct||"")}`;
+const controls=document.createElement("div");controls.style.cssText="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px";
+controls.innerHTML='<button class="btn secondary" id="selfCorrect">I got it</button><button class="btn quiet" id="selfMissed">I need to review</button>';
+exp.appendChild(controls);
+$("selfCorrect").onclick=()=>{if(!session.answered[session.answered.length-1].ok){session.answered[session.answered.length-1].ok=true;state.correct++;state.xp+=40;session.score+=40;state.missed=state.missed.filter(m=>m.key!==q.subject.id+":"+q.idx);save();renderStats()}controls.remove();exp.insertAdjacentHTML("beforeend","<br><b>Marked as understood.</b>")};
+$("selfMissed").onclick=()=>{controls.remove();exp.insertAdjacentHTML("beforeend","<br><b>Saved for review.</b>")};
+}
+function nextQuestion(){if(!session?.locked)return;if(session.index<session.questions.length-1){session.index++;renderQuestion()}else finishSession()}
+function finishSession(){
+clearInterval(timer);const correct=session.answered.filter(a=>a.ok).length,total=session.questions.length;
+if(session.mode==="daily"||session.mode==="archive"){
+const day=session.title.split(" · ").pop();
+state.dailyArchive[day]={...(state.dailyArchive[day]||{}),questions:session.questions,score:session.score,correct,total,completed:true};
+state.dailyDone[day]={score:session.score,correct,total};
+}
+if(session.mode==="courseDaily"||session.mode==="courseArchive"){
+const id=session.courseId,day=session.day;state.courseArchive[id]=state.courseArchive[id]||{};
+const prior=state.courseArchive[id][day]||{};state.courseArchive[id][day]={...prior,completed:true,score:session.score,correct,total};
+}
+save();renderStats();renderArchive();
+const resultPanel=$(session.panelId||"quizPanel");
+resultPanel.innerHTML=`<div class="result"><div class="big">🏆</div><div class="eyebrow">Dive complete</div><h2>${correct===total?"Flawless dive!":correct>=Math.ceil(total/2)?"Great work!":"Every dive teaches you something."}</h2><p>You finished <b>${escapeHTML(session.title)}</b>. Keep going — consistency beats cramming.</p><div class="result-stats"><span>${correct}/${total} correct/self-checked</span><span>+${session.score} XP</span><span>${Math.round(correct/total*100)}% progress</span></div><button class="btn primary" onclick="showView('explore')">Back to explore</button> <button class="btn secondary" onclick="startDaily()">Today's Daily Dive</button></div>`;
+if(session.courseId)renderCourseArchive(session.courseId);
+}
+function renderArchive(){
+const host=$("archiveGrid");if(!host)return;
+// Backfill a rolling 30-day archive. The date-seeded selection makes each past
+// challenge reproducible even if the learner did not visit the site that day.
+const pool=allQuestions();
+if(pool.length){
+for(let offset=0;offset<30;offset++){
+const d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()-offset);
+const day=dateKey(d);
+if(!state.dailyArchive[day]){
+const qs=seededShuffle(pool,dailySeed(day)).slice(0,Math.min(PER_DIVE,pool.length));
+state.dailyArchive[day]={questions:qs,score:null,correct:null,total:qs.length,completed:false};
+}
+}
+save();
+}
+const days=Object.keys(state.dailyArchive||{}).sort().reverse();
+host.innerHTML=days.length?days.map(day=>{
+const a=state.dailyArchive[day],done=a.completed;
+return `<article class="course"><div class="course-top"><div class="course-icon">🗓️</div><span class="status ${done?"":"soon"}">${done?`${a.correct}/${a.total} correct`:"Not completed"}</span></div><h3>${day===dateKey()?"Today's Daily Dive":`Daily Dive · ${day}`}</h3><div class="course-foot"><span>${a.questions.length} questions${done?` · ${a.score} XP`:""}</span><button class="btn secondary" style="padding:7px 10px;font-size:.76rem" data-archive="${day}">Replay →</button></div></article>`;
+}).join(""):`<div class="empty">Your past Daily Dives will appear here after you start a challenge.</div>`;
+host.querySelectorAll("[data-archive]").forEach(b=>b.addEventListener("click",()=>startArchive(b.dataset.archive)));
+}
+function renderProgress(){
+$("pXP").textContent=state.xp;$("pAnswered").textContent=state.answered;$("pBest").textContent=state.best+" 🔥";
+$("pCorrect").textContent=state.correct;$("pAccuracy").textContent=state.answered?Math.round(state.correct/state.answered*100)+"%":"0%";
+$("pCourses").textContent=Object.keys(state.practiced).length;
+$("reviewList").innerHTML=state.missed.length?state.missed.map(m=>`<div class="review-item"><b>${escapeHTML(m.question)}</b><small>${escapeHTML(m.course)} · Correct answer: ${escapeHTML(m.answer)}</small><p style="color:var(--muted);margin:7px 0 0;line-height:1.5">${escapeHTML(m.explain||"")}</p></div>`).join(""):`<p style="color:var(--muted)">No missed questions yet. Keep diving!</p>`;
+}
+function resetProgress(){if(!confirm("Reset all saved APDive progress on this device? This cannot be undone."))return;localStorage.removeItem(KEY);localStorage.removeItem("apdive.v1");state=loadState();renderStats();renderProgress();notify("Progress reset. Fresh start!")}
+window.resetProgress=resetProgress;
+renderFilters();renderCourses();renderStats();renderArchive();
+})();
+</script>
+</body>
+</html>
