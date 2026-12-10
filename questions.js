@@ -1,18 +1,3 @@
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 // Question bank. Format: [question, [correctAnswer, wrong, wrong, wrong], explanation]
 // The correct answer is always listed FIRST here; the game shuffles the order.
 // Add more questions to any subject (or add a new subject) and the site picks them up automatically.
