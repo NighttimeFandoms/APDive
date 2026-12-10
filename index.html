@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>APDive — The Daily AP Dive</title>
+<meta name="description" content="Seven AP questions, 25 seconds each. Pick a subject, answer fast, and sink your diver as deep as you can.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{--f:0;--ink:#eaf6ff;--mute:#9db8cf;--glass:rgba(6,22,42,.58);--line:rgba(160,210,255,.18);--acc:#5fe3d0}
+  *{box-sizing:border-box;margin:0}
+  html,body{min-height:100%}
+  body{
+    font-family:Inter,system-ui,sans-serif;color:var(--ink);line-height:1.5;
+    background:
+      linear-gradient(180deg,
+        hsl(196 85% calc(46% - var(--f)*38%)) 0%,
+        hsl(210 80% calc(30% - var(--f)*25%)) 55%,
+        hsl(226 75% calc(16% - var(--f)*12%)) 100%) fixed;
+    transition:background .8s;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,.disp{font-family:"Bricolage Grotesque",Inter,sans-serif;letter-spacing:-.02em}
+  .wrap{max-width:760px;margin:0 auto;padding:22px 18px 60px;position:relative;z-index:2}
+  button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+  /* bubbles */
+  .bub{position:fixed;bottom:-30px;border-radius:50%;border:1.5px solid rgba(255,255,255,.35);background:rgba(255,255,255,.06);animation:rise linear infinite;z-index:1;pointer-events:none}
+  @keyframes rise{to{transform:translateY(-110vh) translateX(18px);opacity:0}}
+  /* top bar */
+  .top{display:flex;align-items:center;justify-content:space-between;margin-bottom:26px}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:22px}
+  .logo i{width:30px;height:30px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff 0 8%,#7ff0e0 9% 45%,#1aa7b8 46%);box-shadow:0 0 0 3px rgba(255,255,255,.18) inset}
+  .pill{font-size:13px;font-weight:600;padding:6px 12px;border-radius:99px;background:var(--glass);border:1px solid var(--line);backdrop-filter:blur(8px)}
+  /* home */
+  .hero h1{font-size:clamp(38px,8vw,64px);line-height:1;font-weight:800;margin-bottom:14px}
+  .hero h1 em{font-style:normal;color:var(--acc)}
+  .hero p{color:#cfe6f7;max-width:520px;font-size:17px}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:26px 0 8px}
+  .stat{background:var(--glass);border:1px solid var(--line);border-radius:16px;padding:14px;backdrop-filter:blur(8px)}
+  .stat b{display:block;font:800 26px "Bricolage Grotesque";line-height:1.1}
+  .stat span{font-size:12px;color:var(--mute);text-transform:uppercase;letter-spacing:.08em}
+  .next{font-size:13px;color:var(--mute);margin:6px 2px 22px}
+  .next b{color:var(--ink);font-variant-numeric:tabular-nums}
+  h2.sec{font-size:15px;text-transform:uppercase;letter-spacing:.1em;color:var(--mute);margin-bottom:12px;font-family:Inter;font-weight:600}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+  .card{position:relative;overflow:hidden;text-align:left;background:var(--glass);border:1px solid var(--line);border-radius:20px;padding:18px 18px 16px;backdrop-filter:blur(8px);display:flex;flex-direction:column;gap:6px;min-height:150px;transition:transform .15s,border-color .15s}
+  .card::before{content:"";position:absolute;left:0;top:0;right:0;height:4px;background:hsl(var(--h) 85% 62%)}
+  .card:hover{transform:translateY(-3px);border-color:hsl(var(--h) 85% 62% / .7)}
+  .card .tag{font-size:12px;font-weight:600;color:hsl(var(--h) 90% 72%);text-transform:uppercase;letter-spacing:.08em}
+  .card h3{font-size:21px;line-height:1.15}
+  .card .st{margin-top:auto;display:flex;justify-content:space-between;align-items:center;font-size:14px;gap:8px}
+  .go{font-weight:700;padding:7px 14px;border-radius:99px;background:hsl(var(--h) 85% 62%);color:#06192b;font-size:14px}
+  .go.ghost{background:transparent;border:1px solid var(--line);color:var(--ink);font-weight:600}
+  .done{font-weight:700;color:var(--acc)}
+  .how{margin-top:34px;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  .how div{padding:16px;border-radius:16px;border:1px dashed var(--line);font-size:14px;color:#cfe6f7}
+  .how b{display:block;font:700 17px "Bricolage Grotesque";color:var(--ink);margin-bottom:4px}
+  .foot{margin-top:30px;font-size:12px;color:var(--mute)}
+  /* play */
+  .hud{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px}
+  .quit{font-size:14px;color:var(--mute)}
+  .quit:hover{color:var(--ink)}
+  .depth{font:800 30px "Bricolage Grotesque";font-variant-numeric:tabular-nums}
+  .depth small{font:600 13px Inter;color:var(--mute);margin-left:4px}
+  .zone{font-size:12px;color:var(--acc);text-transform:uppercase;letter-spacing:.1em;font-weight:600;text-align:right}
+  .dots{display:flex;gap:6px;margin:6px 0 12px}
+  .dots span{flex:1;height:6px;border-radius:4px;background:rgba(255,255,255,.16)}
+  .dots .g{background:var(--acc)}.dots .x{background:#ff6b7a}.dots .n{background:#fff}
+  .timer{height:10px;border-radius:8px;background:rgba(255,255,255,.14);overflow:hidden;margin-bottom:18px}
+  .timer i{display:block;height:100%;width:100%;background:linear-gradient(90deg,#5fe3d0,#8fb8ff);transition:width .1s linear}
+  .timer.low i{background:#ffb454}
+  .qcard{background:var(--glass);border:1px solid var(--line);border-radius:22px;padding:22px;backdrop-filter:blur(10px)}
+  .qmeta{font-size:12px;color:var(--mute);text-transform:uppercase;letter-spacing:.1em;margin-bottom:8px;display:flex;justify-content:space-between}
+  .q{font:700 clamp(21px,4.6vw,28px)/1.25 "Bricolage Grotesque";margin-bottom:18px}
+  .opts{display:grid;gap:10px}
+  .opt{display:flex;gap:12px;align-items:center;text-align:left;padding:14px 16px;border-radius:14px;background:rgba(255,255,255,.07);border:1.5px solid var(--line);font-size:16px;transition:background .15s,border-color .15s,transform .1s}
+  .opt kbd{flex:none;width:26px;height:26px;border-radius:8px;display:grid;place-items:center;font:600 13px Inter;background:rgba(255,255,255,.12)}
+  .opt:hover:not(:disabled){background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.5)}
+  .opt:active:not(:disabled){transform:scale(.99)}
+  .opt:disabled{cursor:default}
+  .opt.ok{background:rgba(95,227,208,.22);border-color:var(--acc)}
+  .opt.bad{background:rgba(255,107,122,.2);border-color:#ff6b7a}
+  .opt.dim{opacity:.5}
+  .fb{margin-top:16px;padding:14px 16px;border-radius:14px;background:rgba(0,0,0,.28);font-size:15px;animation:in .25s}
+  .fb b{display:block;margin-bottom:2px;font-family:"Bricolage Grotesque";font-size:17px}
+  .fb.g b{color:var(--acc)}.fb.x b{color:#ff8b97}
+  @keyframes in{from{opacity:0;transform:translateY(6px)}}
+  .btn{display:inline-block;margin-top:14px;padding:12px 22px;border-radius:99px;font-weight:700;background:var(--acc);color:#05202a}
+  .btn.alt{background:rgba(255,255,255,.12);color:var(--ink)}
+  /* result */
+  .res{text-align:center;padding:10px 0}
+  .res .big{font:800 clamp(56px,16vw,104px)/1 "Bricolage Grotesque";font-variant-numeric:tabular-nums}
+  .res .big small{font-size:.3em;color:var(--mute);margin-left:6px}
+  .res .zn{font:700 22px "Bricolage Grotesque";color:var(--acc);margin:6px 0 4px}
+  .res p{color:#cfe6f7;max-width:440px;margin:0 auto}
+  .marks{display:flex;gap:8px;justify-content:center;margin:20px 0}
+  .marks span{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-weight:700;font-size:13px;color:#06192b;background:var(--acc)}
+  .marks span.x{background:#ff6b7a}
+  .acts{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+  .acts .btn{margin:0}
+  .toast{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);background:#fff;color:#06192b;padding:10px 18px;border-radius:99px;font-weight:600;font-size:14px;z-index:9;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+  @media(max-width:560px){.how{grid-template-columns:1fr}.hero p{font-size:16px}}
+</style>
+</head>
+<body>
+<div id="bubs"></div>
+<div class="wrap" id="app"></div>
+<script src="questions.js"></script>
+<script>
+const LIMIT = 25000, PER = 7, KEY = "apdive.v1";
+const $ = s => document.querySelector(s);
+const ZONES = [[0,200,"Sunlight zone","Nearly all of the light is up here. Keep practicing!"],[200,1000,"Twilight zone","Light is fading. A few solid answers got you here."],[1000,4000,"Midnight zone","No sunlight at all. You know your material."],[4000,6000,"Abyssal zone","Crushing pressure and crushing it on the exam."],[6000,1e9,"Hadal zone","Trench floor territory. That is a 5 waiting to happen."]];
+const zoneOf = m => ZONES.find(z => m >= z[0] && m < z[1]);
+const fmt = n => n.toLocaleString("en-US");
+const today = () => new Date().toISOString().slice(0,10);
+const yest = () => new Date(Date.now()-864e5).toISOString().slice(0,10);
+
+/* ---------- storage ---------- */
+let S = {days:{},streak:0,last:"",best:0,total:0};
+try { S = Object.assign(S, JSON.parse(localStorage.getItem(KEY)||"{}")); } catch(e){}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e){} };
+
+/* ---------- seeded random so everyone gets the same daily dive ---------- */
+function rng(str){let h=1779033703^str.length;for(let i=0;i<str.length;i++){h=Math.imul(h^str.charCodeAt(i),3432918353);h=h<<13|h>>>19}
+  let a=h;return()=>{a|=0;a=a+1831565813|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function shuffle(arr,r){const a=arr.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+
+/* ---------- background bubbles ---------- */
+$("#bubs").innerHTML = Array.from({length:14},()=>{const s=6+Math.random()*22;return `<span class="bub" style="left:${Math.random()*100}%;width:${s}px;height:${s}px;animation-duration:${9+Math.random()*14}s;animation-delay:${-Math.random()*20}s"></span>`}).join("");
+const setDepth = m => document.documentElement.style.setProperty("--f", Math.min(1, m/7000));
+
+/* ---------- home ---------- */
+let tick = null;
+function home(){
+  clearInterval(G && G.iv); clearInterval(tick); G = null; setDepth(0);
+  const td = S.days[today()] || {};
+  const alive = S.last === today() || S.last === yest();
+  $("#app").innerHTML = `
+    <div class="top"><div class="logo"><i></i>APDive</div><div class="pill">${alive?S.streak:0}-day streak</div></div>
+    <div class="hero">
+      <h1>One dive a day.<br><em>Go deeper</em> than the exam.</h1>
+      <p>Pick an AP subject. Seven questions, 25 seconds each. Right answers sink your diver, and fast right answers sink it further.</p>
+    </div>
+    <div class="stats">
+      <div class="stat"><b>${Object.keys(td).length}/${SUBJECTS.length}</b><span>Dived today</span></div>
+      <div class="stat"><b>${fmt(S.best)} m</b><span>Deepest dive</span></div>
+      <div class="stat"><b>${S.total}</b><span>Total dives</span></div>
+    </div>
+    <div class="next">Fresh questions in <b id="cd">--:--:--</b> (UTC). One scored dive per subject, per day.</div>
+    <h2 class="sec">Choose today's subject</h2>
+    <div class="grid">${SUBJECTS.map(s=>{const d=td[s.id];return `
+      <div class="card" style="--h:${s.hue}">
+        <span class="tag">${s.short}</span><h3>${s.name}</h3>
+        <div class="st">${d?`<span class="done">${fmt(d.pts*10)} m</span><button class="go ghost" data-p="${s.id}">Practice</button>`:`<span style="color:var(--mute)">Not dived yet</span><button class="go" data-d="${s.id}">Dive</button>`}</div>
+      </div>`}).join("")}</div>
+    <div class="how">
+      <div><b>7 questions</b>Drawn from each subject's pool, the same for every student each day.</div>
+      <div><b>Speed scores</b>Up to 100 points a question. Every point is 10 meters of depth.</div>
+      <div><b>Learn as you sink</b>Every answer comes with a short explanation to review.</div>
+    </div>
+    <p class="foot">Questions are original, written in the style of AP exam multiple choice. Not affiliated with College Board. AP is a trademark of College Board.</p>`;
+  document.querySelectorAll("[data-d]").forEach(b=>b.onclick=()=>start(b.dataset.d,"daily"));
+  document.querySelectorAll("[data-p]").forEach(b=>b.onclick=()=>start(b.dataset.p,"practice"));
+  const cd=()=>{const n=new Date(),t=new Date(Date.UTC(n.getUTCFullYear(),n.getUTCMonth(),n.getUTCDate()+1))-n,p=x=>String(x).padStart(2,"0");const e=$("#cd");if(e)e.textContent=`${p(Math.floor(t/36e5))}:${p(Math.floor(t/6e4)%60)}:${p(Math.floor(t/1e3)%60)}`;else clearInterval(tick)};
+  cd(); tick=setInterval(cd,1000);
+}
+
+/* ---------- game ---------- */
+let G = null;
+function start(id, mode){
+  clearInterval(tick);
+  const s = SUBJECTS.find(x=>x.id===id);
+  const r = mode==="daily" ? rng(today()+id) : Math.random;
+  const pick = shuffle(s.qs.map((_,i)=>i), r).slice(0,PER);
+  const qs = pick.map(i=>({q:s.qs[i][0], e:s.qs[i][2], o:shuffle(s.qs[i][1].map((t,j)=>({t,c:j===0})), r)}));
+  G = {s,mode,qs,i:0,pts:0,marks:[],locked:false,iv:null};
+  show();
+}
+function hud(){
+  const m = G.pts*10, z = zoneOf(m);
+  return `<div class="hud"><button class="quit" id="quit">← Leave dive</button><div class="zone">${z[2]}</div></div>
+  <div class="hud" style="align-items:flex-end"><div class="depth" id="dep">${fmt(m)}<small>m</small></div><div class="pill">${G.s.short} · ${G.mode==="daily"?"Daily":"Practice"}</div></div>
+  <div class="dots">${G.qs.map((_,i)=>`<span class="${G.marks[i]||(i===G.i?"n":"")}"></span>`).join("")}</div>`;
+}
+function show(){
+  const q = G.qs[G.i]; G.locked = false;
+  $("#app").innerHTML = `${hud()}
+    <div class="timer" id="tm"><i></i></div>
+    <div class="qcard">
+      <div class="qmeta"><span>Question ${G.i+1} of ${PER}</span><span id="sec">25s</span></div>
+      <div class="q">${q.q}</div>
+      <div class="opts">${q.o.map((o,i)=>`<button class="opt" data-i="${i}"><kbd>${"ABCD"[i]}</kbd><span>${o.t}</span></button>`).join("")}</div>
+      <div id="fb"></div>
+    </div>`;
+  $("#quit").onclick = () => { if (confirm("Leave this dive? Your progress will be lost.")) home(); };
+  document.querySelectorAll(".opt").forEach(b=>b.onclick=()=>answer(+b.dataset.i));
+  G.t0 = performance.now(); clearInterval(G.iv);
+  G.iv = setInterval(()=>{
+    const el = performance.now()-G.t0, left = Math.max(0, LIMIT-el);
+    $("#tm i").style.width = (left/LIMIT*100)+"%";
+    $("#tm").classList.toggle("low", left<7000);
+    $("#sec").textContent = Math.ceil(left/1000)+"s";
+    if (left<=0) answer(-1);
+  }, 100);
+}
+function answer(i){
+  if (G.locked) return; G.locked = true; clearInterval(G.iv);
+  const q = G.qs[G.i], el = performance.now()-G.t0;
+  const ok = i>=0 && q.o[i].c;
+  const pts = ok ? Math.round(60 + 40*Math.max(0, 1-el/LIMIT)) : 0;
+  G.pts += pts; G.marks[G.i] = ok ? "g" : "x";
+  document.querySelectorAll(".opt").forEach((b,j)=>{b.disabled=true;
+    if (q.o[j].c) b.classList.add("ok"); else if (j===i) b.classList.add("bad"); else b.classList.add("dim")});
+  const last = G.i === PER-1;
+  $("#fb").innerHTML = `<div class="fb ${ok?"g":"x"}"><b>${ok?`Correct, +${pts} pts (+${pts*10} m)`:(i<0?"Time's up":"Not quite")}</b>${q.e}</div>
+    <button class="btn" id="nx">${last?"See my depth":"Next question"}</button>`;
+  // update HUD live
+  const m = G.pts*10; setDepth(m);
+  $("#dep").innerHTML = `${fmt(m)}<small>m</small>`;
+  document.querySelectorAll(".dots span")[G.i].className = G.marks[G.i];
+  $("#nx").onclick = () => { if (last) result(); else { G.i++; show(); } };
+  $("#nx").focus();
+}
+function result(){
+  const m = G.pts*10, z = zoneOf(m), right = G.marks.filter(x=>x==="g").length;
+  if (G.mode==="daily"){
+    (S.days[today()] = S.days[today()]||{})[G.s.id] = {pts:G.pts, marks:G.marks.join("")};
+    if (S.last !== today()){ S.streak = S.last===yest() ? S.streak+1 : 1; S.last = today(); }
+    S.best = Math.max(S.best, m); S.total++; save();
+  }
+  const txt = `APDive · ${G.s.name} · ${today()}\n${fmt(m)} m (${z[2]})\n${G.marks.map(x=>x==="g"?"🟦":"🟥").join("")}`;
+  $("#app").innerHTML = `
+    <div class="top"><div class="logo"><i></i>APDive</div><div class="pill">${S.streak}-day streak</div></div>
+    <div class="res">
+      <div class="disp" style="color:var(--mute);font-weight:600">${G.s.name}${G.mode==="practice"?" · practice":""}</div>
+      <div class="big" id="cnt">0<small>m</small></div>
+      <div class="zn">${z[2]}</div>
+      <p>${right} of ${PER} correct. ${z[3]}</p>
+      <div class="marks">${G.marks.map((x,i)=>`<span class="${x==="x"?"x":""}">${i+1}</span>`).join("")}</div>
+      <div class="acts">
+        <button class="btn" id="sh">Share result</button>
+        <button class="btn alt" id="hm">Pick another subject</button>
+      </div>
+    </div>`;
+  // count-up animation
+  const t0 = performance.now(), dur = 1400;
+  (function f(n){const k=Math.min(1,(n-t0)/dur),e=1-Math.pow(1-k,3);const v=Math.round(m*e);const c=$("#cnt");if(!c)return;c.innerHTML=`${fmt(v)}<small>m</small>`;setDepth(v);if(k<1)requestAnimationFrame(f)})(t0);
+  $("#hm").onclick = home;
+  $("#sh").onclick = async () => {
+    try { if (navigator.share) { await navigator.share({text:txt}); return; } } catch(e){}
+    try { await navigator.clipboard.writeText(txt); toast("Result copied"); } catch(e){ toast("Couldn't copy, sorry"); }
+  };
+}
+function toast(t){const d=document.createElement("div");d.className="toast";d.textContent=t;document.body.appendChild(d);setTimeout(()=>d.remove(),1800)}
+
+document.addEventListener("keydown", e => {
+  if (!G || e.metaKey || e.ctrlKey) return;
+  const k = "abcd".indexOf(e.key.toLowerCase());
+  if (!G.locked && k>=0 && k<4 && document.querySelector(".opt")) answer(k);
+  else if (G.locked && e.key==="Enter") { const n=$("#nx"); if(n) n.click(); }
+});
+home();
+</script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"2c518db3aa1349cab6c4398df9024698","r":1,"spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>
